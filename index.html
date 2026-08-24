@@ -40,9 +40,9 @@
             <p id="r-desc">당신은 리스크를 두려워하지 않는 야수의 심장을 가졌습니다. 크게 벌고 크게 쓰는 타입!</p>
         </div>
         
-        <p style="font-size: 15px; color: #ddd; margin-top: 30px;">당신의 성향에 딱 맞는 <b>재물운 상승 시크릿 아이템</b>을 분석했습니다.</p>
-        <!-- 자연스러운 럭키 아이템 버튼 (쿠팡 단어 제거) -->
-        <a href="https://link.coupang.com/a/bTP1bB76W" target="_blank" style="text-decoration: none;">
+        <p style="font-size: 15px; color: #ddd; margin-top: 30px;" id="lucky-item-name">당신의 성향에 딱 맞는 <b>재물운 상승 시크릿 아이템</b>을 분석했습니다.</p>
+        <!-- 자연스러운 럭키 아이템 버튼 (결과에 따라 링크가 바뀜) -->
+        <a id="coupang-link" href="#" target="_blank" style="text-decoration: none;">
             <button class="btn coupang-btn" style="background: linear-gradient(45deg, #ffd700, #ff8c00); color: #000; font-size: 18px; padding: 20px; box-shadow: 0 4px 15px rgba(255,215,0,0.4);">
                 ✨ 나의 시크릿 행운 아이템 확인하기
             </button>
@@ -60,9 +60,9 @@
         let score = 0;
         
         const questions = [
-            { q: "길을 가다 5만원을 주웠다. 당신의 행동은?", a: "일단 맛있는 걸 사먹는다", b: "이 돈으로 주식/코인을 산다" },
-            { q: "친구가 핫한 사업 아이템이 있다며 동업을 제안한다.", a: "위험하니까 거절한다", b: "자세히 들어보고 투자한다" },
-            { q: "로또 1등에 당첨되었다! 가장 먼저 할 일은?", a: "강남에 집을 산다", b: "내 사업을 시작한다" }
+            { q: "길을 가다 5만원을 주웠다. 당신의 행동은?", a: "일단 맛있는 걸 사먹는다 (1점)", b: "이 돈으로 주식/코인을 산다 (5점)", valA: 1, valB: 5 },
+            { q: "친구가 핫한 사업 아이템이 있다며 동업을 제안한다.", a: "위험하니까 거절한다 (1점)", b: "자세히 들어보고 투자한다 (5점)", valA: 1, valB: 5 },
+            { q: "로또 1등에 당첨되었다! 가장 먼저 할 일은?", a: "강남에 집이나 건물을 산다 (1점)", b: "내 사업을 시작한다 (5점)", valA: 1, valB: 5 }
         ];
 
         function startTest() {
@@ -79,8 +79,11 @@
             document.getElementById('q-title').innerText = 'Q' + (currentQ + 1);
             document.getElementById('q-text').innerText = questions[currentQ].q;
             const btns = document.getElementById('question-screen').getElementsByTagName('button');
-            btns[0].innerText = questions[currentQ].a;
-            btns[1].innerText = questions[currentQ].b;
+            btns[0].innerText = questions[currentQ].a.split(' (')[0];
+            btns[1].innerText = questions[currentQ].b.split(' (')[0];
+            
+            btns[0].onclick = () => nextQuestion(questions[currentQ].valA);
+            btns[1].onclick = () => nextQuestion(questions[currentQ].valB);
         }
 
         function nextQuestion(choice) {
@@ -95,13 +98,25 @@
             
             let title = "";
             let desc = "";
-            if (score <= 4) {
-                title = "워렌 버핏형 (안정추구)"; desc = "당신은 리스크를 피하고 차곡차곡 자산을 불려나가는 안정형 부자입니다!";
+            let itemText = "";
+            let itemLink = "";
+
+            if (score < 10) {
+                title = "워렌 버핏형 (안정추구)"; 
+                desc = "당신은 리스크를 피하고 차곡차곡 자산을 불려나가는 안정형 부자입니다!";
+                itemText = "당신에게는 흔들리지 않는 멘탈을 위한 <b>'고급 가죽 다이어리'</b>가 행운을 가져다줍니다.";
+                itemLink = "https://link.coupang.com/a/bTP1bB76W"; // 버핏형 링크 (수정 필요)
             } else {
-                title = "일론 머스크형 (야수의 심장)"; desc = "당신은 기회가 오면 절대 놓치지 않는 혁신적인 성향의 억만장자 타입입니다!";
+                title = "일론 머스크형 (야수의 심장)"; 
+                desc = "당신은 기회가 오면 절대 놓치지 않는 혁신적인 성향의 억만장자 타입입니다!";
+                itemText = "당신에게는 영감을 자극하는 <b>'혁신적인 데스크테리어 소품'</b>이 행운을 가져다줍니다.";
+                itemLink = "https://link.coupang.com/a/bTP1bB76W"; // 머스크형 링크 (수정 필요)
             }
+            
             document.getElementById('r-title').innerText = title;
             document.getElementById('r-desc').innerText = desc;
+            document.getElementById('lucky-item-name').innerHTML = itemText;
+            document.getElementById('coupang-link').href = itemLink;
         }
     </script>
 </body>
