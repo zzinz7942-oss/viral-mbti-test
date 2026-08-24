@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 안에 잠든 억만장자 DNA 테스트</title>
+    <meta property="og:title" content="나의 억만장자 DNA는 어느 정도일까?">
+    <meta property="og:description" content="AI가 분석해주는 나의 부자 잠재력 테스트! 지금 바로 확인해보세요.">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #121212; color: #fff; text-align: center; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        .container { max-width: 500px; width: 90%; padding: 20px; background: #1e1e1e; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { font-size: 24px; margin-bottom: 20px; color: #ffd700; }
+        .question { font-size: 18px; margin-bottom: 30px; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 15px; margin: 10px 0; background: #333; color: white; border: 2px solid #555; border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .btn:hover { background: #ffd700; color: #000; border-color: #ffd700; }
+        .hidden { display: none; }
+        .result-box { padding: 20px; background: #2a2a2a; border-radius: 10px; margin-bottom: 20px; }
+        .coupang-btn { background: #e52528; color: white; border: none; font-weight: bold; }
+        .coupang-btn:hover { background: #ff3b3e; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container" id="start-screen">
+        <h1>💰 억만장자 DNA 테스트 💰</h1>
+        <p>내 안에 숨겨진 부자의 자질은 무엇일까?</p>
+        <button class="btn" onclick="startTest()">테스트 시작하기</button>
+    </div>
+
+    <div class="container hidden" id="question-screen">
+        <h1 id="q-title">Q1.</h1>
+        <p class="question" id="q-text">길을 가다 5만원을 주웠다. 당신의 행동은?</p>
+        <button class="btn" onclick="nextQuestion(1)">일단 주머니에 넣고 맛있는 걸 사먹는다</button>
+        <button class="btn" onclick="nextQuestion(2)">이 돈으로 주식이나 복권을 산다</button>
+    </div>
+
+    <div class="container hidden" id="result-screen">
+        <h1>당신의 부자 타입은...</h1>
+        <div class="result-box">
+            <h2 id="r-title" style="color: #ffd700;">일론 머스크형 (혁신가)</h2>
+            <p id="r-desc">당신은 리스크를 두려워하지 않는 야수의 심장을 가졌습니다. 크게 벌고 크게 쓰는 타입!</p>
+        </div>
+        
+        <p style="font-size: 14px; color: #aaa;">✨ 재물운을 200% 올려주는 당신만의 럭키 아이템은?</p>
+        <!-- 여기에 대표님의 쿠팡 파트너스 링크가 들어갑니다 -->
+        <a href="https://link.coupang.com/a/example" target="_blank" style="text-decoration: none;">
+            <button class="btn coupang-btn">🎁 나의 럭키 아이템 확인하기 (쿠팡)</button>
+        </a>
+        <button class="btn" onclick="location.reload()" style="margin-top: 20px; background: #444; border:none;">테스트 다시하기</button>
+    </div>
+
+    <script>
+        let currentQ = 0;
+        let score = 0;
+        
+        const questions = [
+            { q: "길을 가다 5만원을 주웠다. 당신의 행동은?", a: "일단 맛있는 걸 사먹는다", b: "이 돈으로 주식/코인을 산다" },
+            { q: "친구가 핫한 사업 아이템이 있다며 동업을 제안한다.", a: "위험하니까 거절한다", b: "자세히 들어보고 투자한다" },
+            { q: "로또 1등에 당첨되었다! 가장 먼저 할 일은?", a: "강남에 집을 산다", b: "내 사업을 시작한다" }
+        ];
+
+        function startTest() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('question-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQ >= questions.length) {
+                showResult();
+                return;
+            }
+            document.getElementById('q-title').innerText = 'Q' + (currentQ + 1);
+            document.getElementById('q-text').innerText = questions[currentQ].q;
+            const btns = document.getElementById('question-screen').getElementsByTagName('button');
+            btns[0].innerText = questions[currentQ].a;
+            btns[1].innerText = questions[currentQ].b;
+        }
+
+        function nextQuestion(choice) {
+            score += choice;
+            currentQ++;
+            showQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let title = "";
+            let desc = "";
+            if (score <= 4) {
+                title = "워렌 버핏형 (안정추구)"; desc = "당신은 리스크를 피하고 차곡차곡 자산을 불려나가는 안정형 부자입니다!";
+            } else {
+                title = "일론 머스크형 (야수의 심장)"; desc = "당신은 기회가 오면 절대 놓치지 않는 혁신적인 성향의 억만장자 타입입니다!";
+            }
+            document.getElementById('r-title').innerText = title;
+            document.getElementById('r-desc').innerText = desc;
+        }
+    </script>
+</body>
+</html>
